@@ -27,3 +27,9 @@ Please use these status icons for the status column:
 | Sprint 3 | :x: | Daniel | [Device tree overlay and driver autoload](https://github.com/diferrans1/aeld-final-project/issues/8) | Driver binds automatically at boot with no manual `insmod` |
 | Sprint 3 | :x: | Daniel | [Reliability testing and validation](https://github.com/diferrans1/aeld-final-project/issues/9) | Readings stay stable over 1 hour or more and match a reference within the sensor's tolerance; error handling verified |
 | Sprint 3 | :x: | Daniel | [Final demo video and documentation](https://github.com/diferrans1/aeld-final-project/issues/10) | Video recorded and wiki pages complete |
+
+## Potential Blockers
+| Blocker | Blocks | Status | Mitigation |
+| ------- | ------ | ------ | ---------- |
+| [Yocto layer branch incompatibility](https://github.com/diferrans1/aeld-final-project/issues/11) | [#1](https://github.com/diferrans1/aeld-final-project/issues/1), [#2](https://github.com/diferrans1/aeld-final-project/issues/2) | :x: | Pin all layers to `scarthgap`, set `LAYERSERIES_COMPAT`, check with `bitbake-layers show-layers` |
+| [In-tree bmp280 driver may claim the BME280](https://github.com/diferrans1/aeld-final-project/issues/12) | [#7](https://github.com/diferrans1/aeld-final-project/issues/7), [#8](https://github.com/diferrans1/aeld-final-project/issues/8) | :x: | Unique compatible string in the custom overlay, avoid the stock `i2c-sensor` overlay, disable `CONFIG_BMP280` if needed |
