@@ -18,7 +18,7 @@ Please use these status icons for the status column:
 | Target Milestone | Status | Owner  | Issue Link | Definition of Done |
 | ---------------- | ------ | ------ | ---------- | ------------------ |
 | Sprint 1 | :heavy_check_mark: | Daniel | [Yocto environment setup](https://github.com/diferrans1/aeld-final-project/issues/1) | `bitbake core-image-minimal` succeeds for `MACHINE=raspberrypi3` |
-| Sprint 1 | :x: | Daniel | [Custom layer meta-aesd-bme280 with I2C enabled](https://github.com/diferrans1/aeld-final-project/issues/2) | Image recipe builds; `ENABLE_I2C`, `i2c-dev` and `i2c-tools` included |
+| Sprint 1 | :heavy_check_mark: | Daniel | [Custom layer meta-aesd-bme280 with I2C enabled](https://github.com/diferrans1/aeld-final-project/issues/2) | Image recipe builds; `ENABLE_I2C`, `i2c-dev` and `i2c-tools` included |
 | Sprint 1 | :x: | Daniel | [Flash image and boot Raspberry Pi 3](https://github.com/diferrans1/aeld-final-project/issues/3) | Board boots from SD card; login on serial console (and SSH if networking is enabled) |
 | Sprint 2 | :x: | Daniel | [Wire BME280 and validate the I2C bus](https://github.com/diferrans1/aeld-final-project/issues/4) | `i2cdetect -y 1` shows the sensor at 0x76/0x77; register 0xD0 reads `0x60` |
 | Sprint 2 | :x: | Daniel | [User space bme280-reader app](https://github.com/diferrans1/aeld-final-project/issues/5) | App reads calibration data and prints compensated temperature (°C) and pressure (hPa) |
