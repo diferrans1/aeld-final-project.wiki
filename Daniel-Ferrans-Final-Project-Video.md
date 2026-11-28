@@ -17,5 +17,5 @@ My most difficult challenges when implementing this project were:
 
 ## Lessons Learned
 The most important topics I learned from this project were:
-* TBD
+* **Hardware changes are part of the job.** The project was planned around a BME280, but the sensor available was a BMP180, an older chip from the same Bosch family with similar features ([#13](https://github.com/diferrans1/aeld-final-project/issues/13)). Supply chain issues often force last minute changes like this: parts get replaced by older or newer versions, or by similar parts from the same family. As software developers we need to be agile enough to react quickly. That means checking the hardware actually received (reading the chip ID showed `0x55` instead of `0x60`), adapting the code to support more than one variant, and updating the documentation and plan, instead of treating the change as a blocker.
 * TBD
