@@ -24,8 +24,8 @@ Please use these status icons for the status column:
 | Sprint 2 | :heavy_check_mark: | Daniel | [User space bme280-reader app](https://github.com/diferrans1/aeld-final-project/issues/5) | Supports BMP180 and BME280; reads calibration data and prints compensated temperature (°C) and pressure (hPa) |
 | Sprint 2 | :heavy_check_mark: | Daniel | [Recipe for bme280-reader](https://github.com/diferrans1/aeld-final-project/issues/6) | App is present on a freshly built image and runs at boot or on demand |
 | Sprint 2 | :heavy_check_mark: | Daniel | [Sensor change: BMP180 (GY-68) instead of BME280](https://github.com/diferrans1/aeld-final-project/issues/13) | App reads the BMP180 on the board; wiki and issues updated |
-| Sprint 3 | :x: | Daniel | [BME280 Linux kernel driver](https://github.com/diferrans1/aeld-final-project/issues/7) | Module probes the sensor and exposes readings through a char device or sysfs |
-| Sprint 3 | :x: | Daniel | [Device tree overlay and driver autoload](https://github.com/diferrans1/aeld-final-project/issues/8) | Driver binds automatically at boot with no manual `insmod` |
+| Sprint 3 | :heavy_check_mark: | Daniel | [BMP180 Linux kernel driver](https://github.com/diferrans1/aeld-final-project/issues/7) | Module probes the BMP180 and exposes readings at `/dev/bmp180` |
+| Sprint 3 | :heavy_check_mark: | Daniel | [Device tree overlay and driver autoload](https://github.com/diferrans1/aeld-final-project/issues/8) | Driver binds automatically at boot with no manual `insmod` |
 | Sprint 3 | :x: | Daniel | [Reliability testing and validation](https://github.com/diferrans1/aeld-final-project/issues/9) | Readings stay stable over 1 hour or more and match a reference within the sensor's tolerance; error handling verified |
 | Sprint 3 | :x: | Daniel | [Final demo video and documentation](https://github.com/diferrans1/aeld-final-project/issues/10) | Video recorded and wiki pages complete |
 
@@ -33,4 +33,4 @@ Please use these status icons for the status column:
 | Blocker | Blocks | Status | Mitigation |
 | ------- | ------ | ------ | ---------- |
 | [Yocto layer branch incompatibility](https://github.com/diferrans1/aeld-final-project/issues/11) | [#1](https://github.com/diferrans1/aeld-final-project/issues/1), [#2](https://github.com/diferrans1/aeld-final-project/issues/2) | :heavy_check_mark: | Pin all layers to `scarthgap`, set `LAYERSERIES_COMPAT`, check with `bitbake-layers show-layers` |
-| [In-tree bmp280 driver may claim the BME280](https://github.com/diferrans1/aeld-final-project/issues/12) | [#7](https://github.com/diferrans1/aeld-final-project/issues/7), [#8](https://github.com/diferrans1/aeld-final-project/issues/8) | :x: | Unique compatible string in the custom overlay, avoid the stock `i2c-sensor` overlay, disable `CONFIG_BMP280` if needed |
+| [In-tree bmp280 driver may claim the BMP180](https://github.com/diferrans1/aeld-final-project/issues/12) | [#7](https://github.com/diferrans1/aeld-final-project/issues/7), [#8](https://github.com/diferrans1/aeld-final-project/issues/8) | :heavy_check_mark: | Unique compatible string in the custom overlay, avoid the stock `i2c-sensor` overlay, disable `CONFIG_BMP280` if needed |
