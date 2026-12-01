@@ -8,7 +8,14 @@ This project builds a custom, minimal embedded Linux image with **Yocto** for a 
 2. Flash the image to the device and bring up the I2C bus.
 3. Wire the BMP180 and verify it is detected (chip ID `0x55` at address `0x77`).
 4. Read compensated temperature and pressure values that are plausible and stable over time.
-5. Stretch goal: do the sensor access through a **Linux kernel driver** (custom out-of-tree module), exposing readings to user space.
+5. Stretch goal: do the sensor access through a **Linux kernel driver** (custom out-of-tree module), exposing readings to user space. **Done:** the `aesd-bmp180` driver serves readings at `/dev/bmp180` ([#7](https://github.com/diferrans1/aeld-final-project/issues/7)).
+
+**Status**
+| Sprint | Result |
+| ------ | ------ |
+| Sprint 1 | Done: Yocto Scarthgap build for the Raspberry Pi 3, custom layer and `aesd` distro with I2C, board boots ([#1](https://github.com/diferrans1/aeld-final-project/issues/1), [#2](https://github.com/diferrans1/aeld-final-project/issues/2), [#3](https://github.com/diferrans1/aeld-final-project/issues/3)) |
+| Sprint 2 | Done: BMP180 wired and detected, user space reader app and recipe ([#4](https://github.com/diferrans1/aeld-final-project/issues/4), [#5](https://github.com/diferrans1/aeld-final-project/issues/5), [#6](https://github.com/diferrans1/aeld-final-project/issues/6), [#13](https://github.com/diferrans1/aeld-final-project/issues/13)) |
+| Sprint 3 | Kernel driver and overlay done ([#7](https://github.com/diferrans1/aeld-final-project/issues/7), [#8](https://github.com/diferrans1/aeld-final-project/issues/8)); reliability testing ([#9](https://github.com/diferrans1/aeld-final-project/issues/9)) and final video ([#10](https://github.com/diferrans1/aeld-final-project/issues/10)) in progress |
 
 **Motivation**
 The project covers the full embedded Linux workflow: building a custom distribution, board bring-up, hardware interfacing over a standard bus, and kernel driver development. A temperature and pressure node is also the basis for many real IoT and monitoring products.
@@ -22,9 +29,12 @@ flowchart LR
     subgraph RPi["Raspberry Pi 3"]
         direction TB
         APP["User space app<br/>bme280-reader"]
-        DRV["Kernel driver<br/>custom module (or i2c-dev)"]
+        CAT["cat /dev/bmp180"]
+        DEV["i2c-dev<br/>/dev/i2c-1"]
+        DRV["Kernel driver<br/>aesd-bmp180"]
         I2C["I2C1 controller<br/>i2c-bcm2835"]
-        APP --> DRV --> I2C
+        APP --> DEV --> I2C
+        CAT --> DRV --> I2C
     end
     S["BMP180 sensor, GY-68<br/>(I2C addr 0x77)"]
     Y -- "SD card image (.wic)" --> RPi
@@ -89,9 +99,17 @@ All hardware is self-sourced (1x Raspberry Pi 3, 1x BMP180 GY-68). No boards nee
 N/A. No code will be reused from other coursework or previous semesters. The mainline Linux `bmp280` driver and the Bosch datasheets are used only as references for the compensation math.
 
 # Source Code Organization
-All project source will be hosted in a single repository at [diferrans1/aeld-final-project](https://github.com/diferrans1/aeld-final-project). This includes:
-- The Yocto custom layer `meta-aesd-bme280`, the build configuration, and setup scripts
-- The sensor kernel driver and the user-space reader app
+All project source is in a single repository: [diferrans1/aeld-final-project](https://github.com/diferrans1/aeld-final-project).
+
+| Path | Contents |
+| ---- | -------- |
+| `build.sh` | Fetches the submodules, configures `raspberrypi3` and the `aesd` distro, builds `aesd-bme280-image` |
+| `flash.sh` | Writes the image to an SD card, with safety checks |
+| `poky`, `meta-raspberrypi`, `meta-openembedded` | Upstream layers as git submodules pinned to `scarthgap` |
+| `meta-aesd-bme280/` | Custom layer: `aesd` distro, image, app recipe, driver and overlay recipes |
+| `bme280-reader/` | User space reader app (BMP180, BME280, BMP280) with datasheet tests |
+| `bmp180-driver/` | `aesd-bmp180` kernel driver, readings at `/dev/bmp180` |
+| `docs/hardware-setup.md` | Build, flash, boot, wiring and validation steps with results from the board |
 
 No additional repositories are requested.
 

@@ -1,4 +1,4 @@
-Welcome to the AESD final project wiki: **Yocto Raspberry Pi 3 BME280 Sensor**.
+Welcome to the AESD final project wiki: **Yocto Raspberry Pi 3 BMP180 Sensor**.
 
 * [Project Overview](Project-Overview)
 * [Final Project Assignment Schedule](Final-Project-Assignment-Schedule)
