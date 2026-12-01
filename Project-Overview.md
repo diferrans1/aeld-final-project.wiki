@@ -52,8 +52,9 @@ flowchart LR
 | `meta-oe` | [meta-openembedded](https://git.openembedded.org/meta-openembedded/) | Extra userspace packages such as `i2c-tools` |
 | `meta-aesd-bme280` | This project | Custom image, sensor driver and app recipes, and I2C/sensor configuration |
 
-- Base image: `core-image-minimal`, extended in the custom layer `meta-aesd-bme280`
-- I2C enabled through `ENABLE_I2C = "1"` and `KERNEL_MODULE_AUTOLOAD += "i2c-dev"`
+- Distro `aesd` (based on Poky) in `meta-aesd-bme280/conf/distro/aesd.conf`: enables I2C (`ENABLE_I2C = "1"`), the serial console (`ENABLE_UART = "1"`), autoloads `i2c-dev`, and adds `dtoverlay=aesd-bmp180` to `config.txt`
+- Image `aesd-bme280-image`: `core-image-minimal` plus `i2c-tools`, the `bme280-reader` app, the `aesd-bmp180` kernel module (autoloaded at boot) and the `dropbear` SSH server
+- Device tree overlay `aesd-bmp180.dtbo`, built with the `devicetree` class and installed on the boot partition, describes the sensor at `0x77` with `compatible = "aesd,aesd-bmp180""
 
 # Hardware Platform
 - **Raspberry Pi 3** (Model B/B+). This board is supported by the open-source [meta-raspberrypi](https://git.yoctoproject.org/meta-raspberrypi/) Yocto BSP layer ([docs](https://meta-raspberrypi.readthedocs.io/)). That layer provides the Raspberry Pi kernel, the GPU firmware and bootloader, and the device tree overlays used to enable I2C (`ENABLE_I2C = "1"`). Together with [meta-openembedded](https://git.openembedded.org/meta-openembedded/), it covers all hardware support, so no custom BSP work is needed.
@@ -81,17 +82,16 @@ All hardware is self-sourced (1x Raspberry Pi 3, 1x BMP180 GY-68). No boards nee
 
 # Previously Discussed Content
 - Yocto concepts from the course (layers, recipes, `local.conf`, `bblayers.conf`, building and deploying images)
-- Linux kernel modules and character drivers, using `aesdchar` as the basis for the driver structure (`file_operations`, `read`, `ioctl`, locking)
+- Linux kernel modules and character drivers, using `aesdchar` as the basis for the driver structure (`file_operations` with `open`, `read` and `release`, per open file state, mutex locking)
 - Cross-compilation and out-of-tree module builds through Yocto (`module` bbclass)
-- Optionally `aesdsocket`, to serve sensor readings over the network
 
 # New Content
 **Discussed in class but not covered in assignments**
 - Running on real hardware instead of QEMU: SD card flashing, serial console, and board bring-up
-- Device tree and overlays, used to enable I2C1 and describe the sensor
+- Device tree and overlays, used to enable I2C1 and describe the sensor (`aesd-bmp180.dtbo`, `dtoverlay=` in `config.txt`)
 
 **Not yet discussed in class**
-- The I2C bus protocol and the Linux I2C subsystem (`i2c_driver`, `i2c_client`, `i2c_smbus_*` APIs, `/dev/i2c-*`)
+- The I2C bus protocol and the Linux I2C subsystem (`i2c_driver`, `i2c_client`, `i2c_smbus_*` APIs, `/dev/i2c-*`), and misc character devices (`/dev/bmp180`)
 - BMP180 register map, calibration (EEPROM) data, and fixed-point compensation algorithms
 - Writing a custom Yocto layer with a kernel-module recipe and user-space app recipe for a physical board
 
