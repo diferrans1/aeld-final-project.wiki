@@ -10,17 +10,18 @@ This page provides an overview of Daniel Ferrans' contribution to the AESD Final
 See the [Project Overview](Project-Overview) for the full design.
 
 # Video Outline
-See [Final project demo video](https://embcousera.s3.us-east-2.amazonaws.com/final-web-720p.mp4)
+[![Final project demo video](images/video-thumbnail.jpg)](https://embcousera.s3.us-east-2.amazonaws.com/final-web-720p.mp4)
+
+[Watch the final project demo video](https://embcousera.s3.us-east-2.amazonaws.com/final-web-720p.mp4) (4:18)
 
 The video demonstrates:
-* The project goals and the block diagram: Yocto image, Raspberry Pi 3, BMP180 on I2C
-* The repository: the `poky`, `meta-raspberrypi` and `meta-openembedded` submodules, the custom layer and its recipes
-* Building the image with `build.sh` and writing it to the SD card with `flash.sh`
-* The BMP180 wiring on the Raspberry Pi 3 header
-* Booting the board, logging in over the serial console and detecting the sensor with `i2cdetect -y 1` (address `0x77`)
-* Reading temperature and pressure with the `bme280-reader` user space app
-* The `aesd-bmp180` kernel driver: `dmesg` probe message, binding at boot through the device tree overlay, and `cat /dev/bmp180`
-* Fresh readings on every read: the temperature goes up when the sensor is touched
+* The hardware: the Raspberry Pi 3 with the BMP180 (GY-68) wired to the I2C pins of the header
+* Booting the custom Yocto image (`AESD BME280 Linux`) and logging in as root on the console
+* Detecting the sensor on the I2C bus with `i2cdetect -y 1`
+* The `aesd-bmp180` kernel driver: the `/dev/bmp180` device node and reading temperature and pressure with `cat /dev/bmp180`
+* Fresh readings on every read: touching the sensor raises the temperature from 22.8 C to 30.6 C
+* The size of the minimal image on the SD card with `df -h`
+* A close look at the wiring between the header and the sensor
 
 ## Challenges
 My most difficult challenges when implementing this project were:
