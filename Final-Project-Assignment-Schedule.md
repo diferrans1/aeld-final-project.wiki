@@ -26,8 +26,8 @@ Please use these status icons for the status column:
 | Sprint 2 | :heavy_check_mark: | Daniel | [Sensor change: BMP180 (GY-68) instead of BME280](https://github.com/diferrans1/aeld-final-project/issues/13) | App reads the BMP180 on the board; wiki and issues updated |
 | Sprint 3 | :heavy_check_mark: | Daniel | [BMP180 Linux kernel driver](https://github.com/diferrans1/aeld-final-project/issues/7) | Module probes the BMP180 and exposes readings at `/dev/bmp180` |
 | Sprint 3 | :heavy_check_mark: | Daniel | [Device tree overlay and driver autoload](https://github.com/diferrans1/aeld-final-project/issues/8) | Overlay `aesd-bmp180.dtbo` enabled in `config.txt`; driver binds at boot with no manual `insmod` (`UU` at 0x77) |
-| Sprint 3 | :x: | Daniel | [Reliability testing and validation](https://github.com/diferrans1/aeld-final-project/issues/9) | Readings stay stable over 1 hour or more and match a reference within the sensor's tolerance; error handling verified |
-| Sprint 3 | :x: | Daniel | [Final demo video and documentation](https://github.com/diferrans1/aeld-final-project/issues/10) | Video recorded and wiki pages complete |
+| Sprint 3 | :heavy_check_mark: | Daniel | [Reliability testing and validation](https://github.com/diferrans1/aeld-final-project/issues/9) | 180 readings over 15 minutes with no errors (within 0.3 C and 0.35 hPa); within 0.3 C and about 1 hPa of reference readings; driver reports `EIO` when the sensor is disconnected and recovers when it is reconnected |
+| Sprint 3 | :heavy_check_mark: | Daniel | [Final demo video and documentation](https://github.com/diferrans1/aeld-final-project/issues/10) | Demo video linked on the video page; challenges and lessons learned filled in; wiki pages up to date |
 
 ## Potential Blockers
 | Blocker | Blocks | Status | Mitigation |

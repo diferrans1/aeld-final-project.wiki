@@ -7,7 +7,7 @@ This project builds a custom, minimal embedded Linux image with **Yocto** for a 
 1. Build the smallest Yocto image that boots on the Raspberry Pi 3 with I2C enabled.
 2. Flash the image to the device and bring up the I2C bus.
 3. Wire the BMP180 and verify it is detected (chip ID `0x55` at address `0x77`).
-4. Read compensated temperature and pressure values that are plausible and stable over time.
+4. Read compensated temperature and pressure values that are plausible and stable over time. **Done:** 180 readings over 15 minutes with no errors, within 0.3 C and 0.35 hPa, and within 0.3 C and about 1 hPa of reference readings ([#9](https://github.com/diferrans1/aeld-final-project/issues/9)).
 5. Stretch goal: do the sensor access through a **Linux kernel driver** (custom out-of-tree module), exposing readings to user space. **Done:** the `aesd-bmp180` driver serves readings at `/dev/bmp180` ([#7](https://github.com/diferrans1/aeld-final-project/issues/7)).
 
 **Status**
@@ -15,7 +15,7 @@ This project builds a custom, minimal embedded Linux image with **Yocto** for a 
 | ------ | ------ |
 | Sprint 1 | Done: Yocto Scarthgap build for the Raspberry Pi 3, custom layer and `aesd` distro with I2C, board boots ([#1](https://github.com/diferrans1/aeld-final-project/issues/1), [#2](https://github.com/diferrans1/aeld-final-project/issues/2), [#3](https://github.com/diferrans1/aeld-final-project/issues/3)) |
 | Sprint 2 | Done: BMP180 wired and detected, user space reader app and recipe ([#4](https://github.com/diferrans1/aeld-final-project/issues/4), [#5](https://github.com/diferrans1/aeld-final-project/issues/5), [#6](https://github.com/diferrans1/aeld-final-project/issues/6), [#13](https://github.com/diferrans1/aeld-final-project/issues/13)) |
-| Sprint 3 | Kernel driver and overlay done ([#7](https://github.com/diferrans1/aeld-final-project/issues/7), [#8](https://github.com/diferrans1/aeld-final-project/issues/8)); reliability testing ([#9](https://github.com/diferrans1/aeld-final-project/issues/9)) and final video ([#10](https://github.com/diferrans1/aeld-final-project/issues/10)) in progress |
+| Sprint 3 | Done: kernel driver and overlay, driver binds at boot ([#7](https://github.com/diferrans1/aeld-final-project/issues/7), [#8](https://github.com/diferrans1/aeld-final-project/issues/8), [#12](https://github.com/diferrans1/aeld-final-project/issues/12)); 15 minute reliability and disconnect tests ([#9](https://github.com/diferrans1/aeld-final-project/issues/9)); demo video ([#10](https://github.com/diferrans1/aeld-final-project/issues/10)) |
 
 **Motivation**
 The project covers the full embedded Linux workflow: building a custom distribution, board bring-up, hardware interfacing over a standard bus, and kernel driver development. A temperature and pressure node is also the basis for many real IoT and monitoring products.
@@ -110,6 +110,7 @@ All project source is in a single repository: [diferrans1/aeld-final-project](ht
 | `bme280-reader/` | User space reader app (BMP180, BME280, BMP280) with datasheet tests |
 | `bmp180-driver/` | `aesd-bmp180` kernel driver, readings at `/dev/bmp180` |
 | `docs/hardware-setup.md` | Build, flash, boot, wiring and validation steps with results from the board |
+| `docs/reliability-test.md` | Serial console setup, 15 minute stability test and sensor disconnect test with results |
 
 No additional repositories are requested.
 
