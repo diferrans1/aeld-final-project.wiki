@@ -115,3 +115,6 @@ No additional repositories are requested.
 
 # Schedule Page
 See [Final Project Assignment Schedule](Final-Project-Assignment-Schedule)
+
+# Student Video Demos
+* [Daniel Ferrans' Final Project Video](Daniel-Ferrans-Final-Project-Video)
